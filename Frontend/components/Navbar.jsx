@@ -107,16 +107,16 @@ export default function Navbar() {
 
   return (
     <header className="relative z-30">
-      <div className="grid grid-cols-[1fr_auto] items-center gap-6 px-6 py-6 md:grid-cols-[auto_1fr_auto] md:px-16">
-        <Link to="/" className="transition-opacity hover:opacity-80">
+      <div className="mx-auto grid max-w-[1440px] grid-cols-[1fr_auto] items-center gap-6 px-6 py-4 md:grid-cols-[1fr_auto_1fr] md:px-16">
+        <Link to="/" className="justify-self-start transition-opacity hover:opacity-80">
           <BrandLockup />
         </Link>
 
-        <nav className="hidden items-center justify-self-center gap-10 text-sm font-medium text-gray-300 md:flex">
+        <nav className="hidden items-center gap-10 text-sm font-medium text-gray-300 md:flex">
           {navLinks.map((l) => renderLink(l))}
         </nav>
 
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden items-center justify-self-end gap-3 md:flex">
           <Link to="/profile" className={profileBtn}>
             MY PROFILE
           </Link>
@@ -146,7 +146,7 @@ export default function Navbar() {
       {open && (
         <div
           id="mobile-nav"
-          className="absolute inset-x-4 top-full flex flex-col gap-4 rounded-2xl border border-white/10 bg-[#111116]/95 p-5 text-sm font-medium text-gray-300 shadow-xl shadow-black/40 backdrop-blur-md md:hidden"
+          className="absolute inset-x-4 top-full mt-2 flex flex-col gap-4 rounded-2xl border border-white/10 bg-[#111116]/95 p-5 text-sm font-medium text-gray-300 shadow-xl shadow-black/40 backdrop-blur-md md:hidden"
         >
           {navLinks.map((l) => renderLink(l, "py-1 text-left"))}
           <Link to="/profile" className={profileBtn}>
