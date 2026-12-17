@@ -1,15 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Search, Plus } from "lucide-react";
-import { FIND_YOUR_TEAM_URL } from "../js/findYourTeamLink";
 import { fetchProjects } from "../js/projectApi";
-import BrandLockup from "../components/BrandLockup";
-
-const navLinks = [
-  { label: "Home", id: "home" },
-  { label: "How it works", id: "how-it-works" },
-  { label: "Find Team", id: "find-team", href: FIND_YOUR_TEAM_URL },
-];
+import Navbar from "../components/Navbar";
 
 function matchesSearch(project, searchTerm) {
   const haystack = [
@@ -83,36 +76,7 @@ export default function ExploreProjectsPage() {
       <div className="pointer-events-none fixed -top-40 -left-40 h-96 w-96 rounded-full bg-[#FD6E59]/20 blur-3xl" />
 
       <div className="relative mx-auto flex w-full max-w-[1440px] flex-col">
-        <header className="grid grid-cols-[auto_1fr_auto] items-center gap-6 px-6 py-6 md:px-16">
-          <BrandLockup />
-
-          <nav className="col-start-2 hidden items-center justify-self-center gap-14 text-sm font-medium text-gray-300 md:flex">
-            {navLinks.map((link) => (
-              link.href ? (
-                <a
-                  key={link.id}
-                  href={link.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="transition-colors hover:text-white"
-                >
-                  {link.label}
-                </a>
-              ) : (
-                <Link key={link.id} to="/" className="transition-colors hover:text-white">
-                  {link.label}
-                </Link>
-              )
-            ))}
-          </nav>
-
-          <Link
-            to="/profile"
-            className="justify-self-end rounded-md border border-[#FD6E59] px-5 py-2.5 text-xs font-extrabold tracking-wide text-white transition-colors hover:bg-[#FD6E59] hover:text-black"
-          >
-            MY PROFILE
-          </Link>
-        </header>
+        <Navbar />
 
         <section className="px-6 pt-10 md:px-16">
           <div className="flex flex-col gap-4 sm:flex-row">

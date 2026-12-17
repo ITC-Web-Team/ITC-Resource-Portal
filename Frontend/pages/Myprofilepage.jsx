@@ -1,24 +1,12 @@
 import { useState, useEffect } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { Mail, Phone, CheckCircle2 } from "lucide-react";
 import {
   fetchProfile,
   fetchMentor,
   fetchMyProjects,
 } from "../js/Userapi";
-import { FIND_YOUR_TEAM_URL } from "../js/findYourTeamLink";
-import { SERVER_ORIGIN } from "../js/apiClient";
-import BrandLockup from "../components/BrandLockup";
-
-const navLinks = [
-  { label: "Home", id: "home" },
-  { label: "How it works", id: "how-it-works" },
-  {
-    label: "Find Team",
-    id: "find-team",
-    href: FIND_YOUR_TEAM_URL,
-  },
-];
+import Navbar from "../components/Navbar";
 
 const MOCK_USER = {
   name: "Raj Kumar",
@@ -62,7 +50,6 @@ export default function MyProfilePage() {
   const [projects, setProjects] = useState(MOCK_PROJECTS);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const [loggingOut, setLoggingOut] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -118,39 +105,6 @@ export default function MyProfilePage() {
     };
   }, [navigate]);
 
-  // ============================
-  // LOGOUT
-  // ============================
-  const handleLogout = async () => {
-    if (loggingOut) return;
-
-    setLoggingOut(true);
-
-    try {
-      // IMPORTANT:
-      // This logs the user out from Django,
-      // not just from localStorage.
-      await fetch(
-        `${SERVER_ORIGIN}/accounts/logout/`,
-        {
-          method: "GET",
-          credentials: "include",
-        }
-      );
-    } catch (err) {
-      console.error("Logout API error:", err);
-    } finally {
-      // Clear frontend authentication data too
-      localStorage.removeItem("access");
-      localStorage.removeItem("refresh");
-      localStorage.removeItem("token");
-      localStorage.removeItem("user");
-
-      // Go to landing page
-      navigate("/", { replace: true });
-    }
-  };
-
   return (
     <div className="relative min-h-screen w-full overflow-hidden bg-[#0a0a0f] text-white">
 
@@ -159,57 +113,7 @@ export default function MyProfilePage() {
 
       <div className="relative mx-auto flex w-full max-w-[1440px] flex-col">
 
-        {/* ================= NAVBAR ================= */}
-        <header className="grid grid-cols-[auto_1fr_auto] items-center gap-6 px-6 py-6 md:px-16">
-
-          {/* Logo */}
-          <BrandLockup />
-
-          {/* Navigation */}
-          <nav className="col-start-2 hidden items-center justify-self-center gap-14 text-sm font-medium text-gray-300 md:flex">
-            {navLinks.map((link) =>
-              link.href ? (
-                <a
-                  key={link.id}
-                  href={link.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="transition-colors hover:text-white"
-                >
-                  {link.label}
-                </a>
-              ) : (
-                <Link
-                  key={link.id}
-                  to="/"
-                  className="transition-colors hover:text-white"
-                >
-                  {link.label}
-                </Link>
-              )
-            )}
-          </nav>
-
-          {/* Buttons */}
-          <div className="flex items-center gap-3">
-
-            <Link
-              to="/profile"
-              className="rounded-md border-2 border-[#FD6E59] px-5 py-2.5 text-xs font-extrabold tracking-wide text-white transition-colors hover:bg-[#FD6E59] hover:text-white"
-            >
-              MY PROFILE
-            </Link>
-
-            <button
-              onClick={handleLogout}
-              disabled={loggingOut}
-              className="rounded-md border-2 border-red-500 px-5 py-2.5 text-xs font-extrabold tracking-wide text-red-500 transition-colors hover:bg-red-500 hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
-            >
-              {loggingOut ? "LOGGING OUT..." : "LOGOUT"}
-            </button>
-
-          </div>
-        </header>
+        <Navbar />
 
         {/* ================= TITLE ================= */}
         <section className="px-6 pb-10 pt-6 text-center md:px-16">

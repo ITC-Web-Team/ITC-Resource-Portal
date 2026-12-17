@@ -20,7 +20,7 @@ export default function Navbar() {
       <div className="flex items-center justify-between gap-4">
         {/* Title */}
         <h1 className="text-2xl sm:text-4xl font-semibold tracking-wide poppins-black bg-gradient-to-r from-purple-600 to-purple-400 bg-clip-text text-transparent">
-          ITSP Team Making
+          Find Your Team
         </h1>
 
         {/* Mobile Toggle */}
@@ -63,7 +63,7 @@ export default function Navbar() {
 
         {/* Add Idea */}
         <Link href={user ? "/add" : "/login"}>
-          <div className="bg-purple-600 flex items-center py-2 px-4 rounded-xl transition-all duration-200 hover:scale-105 hover:shadow-lg cursor-pointer border border-transparent hover:border-white">
+          <div className="bg-purple-600 text-white flex items-center py-2 px-4 rounded-xl transition-all duration-200 hover:scale-105 hover:shadow-lg cursor-pointer border border-transparent hover:border-white">
             Add Your Own Idea
           </div>
         </Link>
@@ -71,7 +71,7 @@ export default function Navbar() {
         {/* Login / Logout */}
         {!user ? (
           <Link href="/login">
-            <button className="bg-white px-4 py-2 rounded-xl hover:bg-blue-700 transition">
+            <button className="border border-purple-400 bg-white text-purple-700 px-4 py-2 rounded-xl hover:bg-purple-50 transition">
               Login
             </button>
           </Link>
@@ -81,7 +81,7 @@ export default function Navbar() {
               localStorage.removeItem("user");
               window.location.reload();
             }}
-            className="bg-purple-600 px-4 py-2 rounded-xl hover:bg-purple-700 transition"
+            className="bg-purple-600 text-white px-4 py-2 rounded-xl hover:bg-purple-700 transition"
           >
             Logout
           </button>
@@ -93,11 +93,11 @@ export default function Navbar() {
       {menuOpen && (
         <div
           id="mobile-nav"
-          className="sm:hidden mt-4 flex flex-col gap-4 text-base rounded-xl bg-white/5 p-4"
+          className="sm:hidden mt-4 flex flex-col gap-4 text-base rounded-xl bg-purple-50 p-4"
         >
           <Link
             href="/"
-            className="hover:text-blue-400 transition"
+            className="hover:text-purple-400 transition"
             onClick={() => setMenuOpen(false)}
           >
             Home
@@ -105,7 +105,7 @@ export default function Navbar() {
 
           <Link
             href="/profile"
-            className="hover:text-blue-400 transition"
+            className="hover:text-purple-400 transition"
             onClick={() => setMenuOpen(false)}
           >
             Profile
@@ -115,14 +115,14 @@ export default function Navbar() {
             href={user ? "/add" : "/login"}
             onClick={() => setMenuOpen(false)}
           >
-            <div className="bg-purple-600 flex items-center py-2 px-4 rounded-xl transition-all duration-200 hover:scale-105 hover:shadow-lg cursor-pointer border border-transparent hover:border-white">
+            <div className="bg-purple-600 text-white flex items-center py-2 px-4 rounded-xl transition-all duration-200 hover:scale-105 hover:shadow-lg cursor-pointer border border-transparent hover:border-white">
               Add Your Own Idea
             </div>
           </Link>
 
           {!user ? (
             <Link href="/login" onClick={() => setMenuOpen(false)}>
-              <button className="w-full bg-white px-4 py-2 rounded-xl hover:bg-blue-700 transition">
+              <button className="w-full border border-purple-400 bg-white text-purple-700 px-4 py-2 rounded-xl hover:bg-purple-50 transition">
                 Login
               </button>
             </Link>
@@ -132,7 +132,7 @@ export default function Navbar() {
                 localStorage.removeItem("user");
                 window.location.reload();
               }}
-              className="bg-purple-600 px-4 py-2 rounded-xl hover:bg-purple-700 transition"
+              className="bg-purple-600 text-white px-4 py-2 rounded-xl hover:bg-purple-700 transition"
             >
               Logout
             </button>

@@ -1,73 +1,168 @@
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
+import { Menu, X } from "lucide-react";
 import { FIND_YOUR_TEAM_URL } from "../js/findYourTeamLink";
+import { SERVER_ORIGIN } from "../js/apiClient";
 import BrandLockup from "./BrandLockup";
 
 const navLinks = [
-    { label: "Home", href: "#" },
-    { label: "How it Works", href: "#" },
-    { label: "Find Team", href: FIND_YOUR_TEAM_URL, external: true },
+  { label: "Home", to: "/" },
+  { label: "Explore", to: "/explore" },
+  { label: "How it works", to: "/", scrollTo: "how-it-works" },
+  { label: "Find Team", href: FIND_YOUR_TEAM_URL },
 ];
 
+const linkClass = "transition-colors hover:text-white";
+
+/**
+ * Single navbar shared by every user-facing page.
+ * Desktop: logo | links | profile (+ logout on /profile).
+ * Mobile: logo | hamburger, links collapse into a dropdown.
+ */
 export default function Navbar() {
-    const location = useLocation();
-    const navigate = useNavigate();
+  const location = useLocation();
+  const navigate = useNavigate();
+  const [open, setOpen] = useState(false);
+  const [loggingOut, setLoggingOut] = useState(false);
 
-    const showLogout = location.pathname === "/profile";
+  const onProfile = location.pathname === "/profile";
 
-    const handleLogout = () => {
-        // Remove whatever login/auth data you are storing
-        localStorage.removeItem("access");
-        localStorage.removeItem("refresh");
+  // Close the mobile menu whenever the route changes.
+  useEffect(() => setOpen(false), [location.pathname]);
 
-        // Go back to login page
-        navigate("/login");
-    };
+  const goToSection = (id) => {
+    setOpen(false);
+    if (location.pathname === "/") {
+      document
+        .getElementById(id)
+        ?.scrollIntoView({ behavior: "smooth", block: "start" });
+    } else {
+      navigate("/", { state: { scrollTo: id } });
+    }
+  };
 
+  const handleLogout = async () => {
+    if (loggingOut) return;
+    setLoggingOut(true);
+    try {
+      // Ends the Django session, not just the local data.
+      await fetch(`${SERVER_ORIGIN}/accounts/logout/`, {
+        method: "GET",
+        credentials: "include",
+      });
+    } catch (err) {
+      console.error("Logout API error:", err);
+    } finally {
+      ["access", "refresh", "token", "user"].forEach((k) =>
+        localStorage.removeItem(k),
+      );
+      navigate("/", { replace: true });
+    }
+  };
+
+  const renderLink = (link, extra = "") => {
+    if (link.href) {
+      return (
+        <a
+          key={link.label}
+          href={link.href}
+          target="_blank"
+          rel="noreferrer"
+          className={`${linkClass} ${extra}`}
+        >
+          {link.label}
+        </a>
+      );
+    }
+    if (link.scrollTo) {
+      return (
+        <button
+          key={link.label}
+          type="button"
+          onClick={() => goToSection(link.scrollTo)}
+          className={`${linkClass} ${extra}`}
+        >
+          {link.label}
+        </button>
+      );
+    }
     return (
-        <div className="sticky top-0 z-20 px-4 pt-4">
-            <header className="mx-auto grid max-w-6xl grid-cols-[auto_1fr_auto] items-center gap-4 rounded-2xl border border-white/10 bg-[#111116]/90 px-5 py-3 shadow-xl shadow-black/40 backdrop-blur-md">
-
-                <Link
-                    to="/"
-                    className="col-start-1 transition-opacity hover:opacity-80"
-                >
-                    <BrandLockup />
-                </Link>
-
-                <nav className="col-start-2 hidden items-center justify-self-center gap-1 rounded-full border border-white/10 bg-white/5 p-1 text-xs font-bold tracking-wide text-gray-300 md:flex">
-                    {navLinks.map((link) => (
-                        <a
-                            key={link.label}
-                            href={link.href}
-                            target={link.external ? "_blank" : undefined}
-                            rel={link.external ? "noreferrer" : undefined}
-                            className="rounded-full px-4 py-2 transition-colors hover:bg-white/10 hover:text-white"
-                        >
-                            {link.label}
-                        </a>
-                    ))}
-                </nav>
-
-                <div className="col-start-3 flex items-center justify-end gap-2.5">
-
-                    <Link
-                        to="/profile"
-                        className="rounded-full bg-gradient-to-r from-[#FC9D44] to-[#FD6E59] px-5 py-2.5 text-xs font-extrabold tracking-wide text-white shadow-md shadow-black/20 transition-transform hover:scale-[1.03]"
-                    >
-                        MY PROFILE
-                    </Link>
-
-                    {showLogout && (
-                        <button
-                            onClick={handleLogout}
-                            className="rounded-full border-2 border-red-500 px-5 py-2.5 text-xs font-extrabold tracking-wide text-red-500 transition-colors hover:bg-red-500 hover:text-white"
-                        >
-                            LOGOUT
-                        </button>
-                    )}
-
-                </div>
-            </header>
-        </div>
+      <NavLink
+        key={link.label}
+        to={link.to}
+        end
+        className={({ isActive }) =>
+          `${linkClass} ${extra} ${isActive ? "text-white" : ""}`
+        }
+      >
+        {link.label}
+      </NavLink>
     );
+  };
+
+  const profileBtn =
+    "rounded-md border-2 border-[#FD6E59] px-5 py-2.5 text-center text-xs font-extrabold tracking-wide text-white transition-colors hover:bg-[#FD6E59]";
+  const logoutBtn =
+    "rounded-md border-2 border-red-500 px-5 py-2.5 text-xs font-extrabold tracking-wide text-red-500 transition-colors hover:bg-red-500 hover:text-white disabled:cursor-not-allowed disabled:opacity-50";
+
+  return (
+    <header className="relative z-30">
+      <div className="grid grid-cols-[1fr_auto] items-center gap-6 px-6 py-6 md:grid-cols-[auto_1fr_auto] md:px-16">
+        <Link to="/" className="transition-opacity hover:opacity-80">
+          <BrandLockup />
+        </Link>
+
+        <nav className="hidden items-center justify-self-center gap-10 text-sm font-medium text-gray-300 md:flex">
+          {navLinks.map((l) => renderLink(l))}
+        </nav>
+
+        <div className="hidden items-center gap-3 md:flex">
+          <Link to="/profile" className={profileBtn}>
+            MY PROFILE
+          </Link>
+          {onProfile && (
+            <button
+              onClick={handleLogout}
+              disabled={loggingOut}
+              className={logoutBtn}
+            >
+              {loggingOut ? "LOGGING OUT..." : "LOGOUT"}
+            </button>
+          )}
+        </div>
+
+        <button
+          type="button"
+          onClick={() => setOpen((o) => !o)}
+          className="justify-self-end rounded-md p-2 text-gray-200 hover:bg-white/10 md:hidden"
+          aria-label="Toggle navigation menu"
+          aria-expanded={open}
+          aria-controls="mobile-nav"
+        >
+          {open ? <X size={24} /> : <Menu size={24} />}
+        </button>
+      </div>
+
+      {open && (
+        <div
+          id="mobile-nav"
+          className="absolute inset-x-4 top-full flex flex-col gap-4 rounded-2xl border border-white/10 bg-[#111116]/95 p-5 text-sm font-medium text-gray-300 shadow-xl shadow-black/40 backdrop-blur-md md:hidden"
+        >
+          {navLinks.map((l) => renderLink(l, "py-1 text-left"))}
+          <Link to="/profile" className={profileBtn}>
+            MY PROFILE
+          </Link>
+          {onProfile && (
+            <button
+              onClick={handleLogout}
+              disabled={loggingOut}
+              className={logoutBtn}
+            >
+              {loggingOut ? "LOGGING OUT..." : "LOGOUT"}
+            </button>
+          )}
+        </div>
+      )}
+    </header>
+  );
 }
