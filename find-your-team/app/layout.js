@@ -1,7 +1,14 @@
 import "./globals.css";
 export const metadata = {
-  title: "ITSP Team Making",
-  description: "Created by ITC Web Team",
+  title: "Find Your Team | ITC Resource Portal",
+  description:
+    "Share project ideas and find teammates to build them with. Part of the ITC Resource Portal, created by the ITC Web Team.",
+  authors: [{ name: "ITC Web Team" }],
+  openGraph: {
+    title: "Find Your Team | ITC Resource Portal",
+    description: "Share project ideas and find teammates to build them with.",
+    type: "website",
+  },
 };
 
 export default function RootLayout({ children }) {
