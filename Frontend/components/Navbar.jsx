@@ -24,6 +24,20 @@ export default function Navbar() {
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
+  const [isAdmin, setIsAdmin] = useState(false);
+
+  // Reuse the current SSO session: if it belongs to an admin, show a
+  // direct link to the dashboard (no second login needed).
+  useEffect(() => {
+    let cancelled = false;
+    fetch(`${SERVER_ORIGIN}/accounts/check-admin/`, { credentials: "include" })
+      .then((res) => (res.ok ? res.json() : { is_admin: false }))
+      .then((data) => !cancelled && setIsAdmin(Boolean(data.is_admin)))
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const onProfile = location.pathname === "/profile";
 
@@ -102,6 +116,8 @@ export default function Navbar() {
 
   const profileBtn =
     "rounded-md border-2 border-[#FD6E59] px-5 py-2.5 text-center text-xs font-extrabold tracking-wide text-white transition-colors hover:bg-[#FD6E59]";
+  const adminBtn =
+    "rounded-md bg-gradient-to-r from-[#FC9D44] to-[#FD6E59] px-5 py-2.5 text-center text-xs font-extrabold tracking-wide text-white transition-transform hover:scale-[1.03]";
   const logoutBtn =
     "rounded-md border-2 border-red-500 px-5 py-2.5 text-xs font-extrabold tracking-wide text-red-500 transition-colors hover:bg-red-500 hover:text-white disabled:cursor-not-allowed disabled:opacity-50";
 
@@ -120,6 +136,11 @@ export default function Navbar() {
           <Link to="/profile" className={profileBtn}>
             MY PROFILE
           </Link>
+          {isAdmin && (
+            <Link to="/admin-dashboard" className={adminBtn}>
+              ADMIN DASHBOARD
+            </Link>
+          )}
           {onProfile && (
             <button
               onClick={handleLogout}
@@ -152,6 +173,11 @@ export default function Navbar() {
           <Link to="/profile" className={profileBtn}>
             MY PROFILE
           </Link>
+          {isAdmin && (
+            <Link to="/admin-dashboard" className={adminBtn}>
+              ADMIN DASHBOARD
+            </Link>
+          )}
           {onProfile && (
             <button
               onClick={handleLogout}
