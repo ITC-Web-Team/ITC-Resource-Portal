@@ -4,7 +4,6 @@ import { ArrowRight, Plus } from "lucide-react";
 import { FIND_YOUR_TEAM_URL } from "../js/findYourTeamLink";
 import { BASE_URL } from "../js/apiClient";
 import Navbar from "../components/Navbar";
-import CompetitionTeams from "../components/CompetitionTeams";
 
 const steps = [
   {
@@ -119,8 +118,6 @@ export default function LandingPage() {
             ))}
           </div>
         </section>
-
-        <CompetitionTeams />
 
         <section id="find-team" className="scroll-mt-24 px-6 pb-24 pt-6 md:px-16">
           <h3 className="mb-10 text-center text-2xl font-extrabold tracking-wide sm:text-4xl">

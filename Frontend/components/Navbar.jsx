@@ -8,7 +8,6 @@ import BrandLockup from "./BrandLockup";
 const navLinks = [
   { label: "Home", to: "/" },
   { label: "Explore", to: "/explore" },
-  { label: "Tech Teams", to: "/tech-teams" },
   { label: "How it works", to: "/", scrollTo: "how-it-works" },
   { label: "Find Team", href: FIND_YOUR_TEAM_URL },
 ];

@@ -10,7 +10,6 @@ import MyProfilePage from "./pages/Myprofilepage";
 import ExploreProjectsPage from "./pages/Exploreprojectspage";
 import CreateProjectPage from "./pages/CreateProjectPage";
 import ProjectDetailsPage from "./pages/ProjectDetailsPage";
-import TechTeamsPage from "./pages/TechTeamsPage";
 import AdminRoute from "./pages/AdminRoute";
 import AdminProjectDetailsPage from "./pages/AdminProjectDetailsPage";
 
@@ -121,8 +120,6 @@ export default function App() {
           <Route path="/explore" element={<ExploreProjectsPage />} />
 
           <Route path="/project/:projectId" element={<ProjectDetailsPage />} />
-
-          <Route path="/tech-teams" element={<TechTeamsPage />} />
 
           <Route path="/create-project" element={<CreateProjectPage />} />
 
