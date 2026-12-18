@@ -78,6 +78,7 @@ INSTALLED_APPS = [
     'corsheaders',
     'accounts',
     'projects',
+    'teams',
 ]
 
 MIDDLEWARE = [

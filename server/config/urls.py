@@ -26,6 +26,7 @@ urlpatterns = [
     path("api/projects/my/", MyProjectListView.as_view()),
     path("api/projects/<int:pk>/", ProjectDetailView.as_view()),
     path("api/", include("projects.urls")),
+    path("api/", include("teams.urls")),
 
     # Project reviews
     path(
